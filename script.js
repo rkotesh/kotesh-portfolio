@@ -527,6 +527,19 @@ document.addEventListener('DOMContentLoaded', () => {
             githubLink: "https://github.com/rkotesh/ContactHub"
         },
         
+        notebookapp: {
+            title: "Notebookapp",
+            tags: ["JavaScript", "Utility"],
+            description: "An open-source repository for Notebookapp built to solve development challenges.",
+            highlights: [
+                "Implemented robust application structures.",
+                "Fully configured for easy deployment and local testing.",
+                "Built using JavaScript."
+            ],
+            liveLink: "",
+            githubLink: "https://github.com/rkotesh/NotebookApp"
+        },
+        
         /* AUTO_PROJECT_DB_MARKER */
     };
 
@@ -901,6 +914,14 @@ class KoteshAI {
                     tech: ['JavaScript', 'Utility'],
                     description: 'An open-source repository for Contacthub built to solve development challenges.',
                     github: 'https://github.com/rkotesh/ContactHub'
+                },
+                
+                {
+                    id: 'notebookapp',
+                    title: 'Notebookapp',
+                    tech: ['JavaScript', 'Utility'],
+                    description: 'An open-source repository for Notebookapp built to solve development challenges.',
+                    github: 'https://github.com/rkotesh/NotebookApp'
                 },
                 
                 /* AUTO_CHATBOT_PROJECTS_MARKER */
