@@ -1365,10 +1365,19 @@ footer a:hover {
     .nav-cmd-trigger { padding: 0.34rem 0.65rem; font-size: 0.72rem; margin-left: 0; }
     .nav-cmd-trigger kbd { display: none; }
 
-    .hero { padding: 5.15rem 1rem 2.35rem; min-height: auto; }
+    .hero {
+        width: 100%;
+        min-height: 100svh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 4.5rem 1rem 4.85rem;
+    }
     .hero-content {
+        width: 100%;
         grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-        gap: 1.2rem 0.85rem;
+        gap: clamp(0.95rem, 2.8vh, 1.45rem) 0.85rem;
         align-items: center;
     }
     .hero-text-col { display: contents; }
@@ -1583,13 +1592,19 @@ footer a:hover {
         max-height: calc(100vh - 5.5rem);
         overflow-y: auto;
     }
-    .hero { padding: 4.85rem 0.85rem 2rem; }
+    .hero {
+        width: 100%;
+        min-height: 100svh;
+        min-height: 100dvh;
+        padding: 4.25rem 0.85rem 4.65rem;
+    }
     .hero-content {
+        width: 100%;
         grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-        gap: 1.05rem 0.65rem;
+        gap: clamp(0.85rem, 2.4vh, 1.25rem) 0.65rem;
         align-items: center;
     }
-    .hero-image-wrapper { max-width: 174px; }
+    .hero-image-wrapper { max-width: clamp(148px, 39vw, 182px); }
     .hero-eyebrow { font-size: 0.54rem; margin-bottom: 0.5rem; }
     .hero h1 { font-size: clamp(1.08rem, 4.3vw, 1.35rem); margin-bottom: 0.5rem; }
     .hero-description { font-size: 0.69rem; line-height: 1.44; margin-bottom: 0; }
@@ -2710,200 +2725,7 @@ body.cursor-hover .fast-cursor-crosshair {
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s, color 0.3s, text-shadow 0.3s;
 }
 
-/* 14. Slot-Roll Main Headings (Skiper Rolling Text, Vengence Flip Text & Originkit Text Morph Inspired) */
-.holographic-heading {
-    position: relative;
-    display: inline-block;
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: 0;
-    color: var(--text);
-    -webkit-text-fill-color: currentColor;
-    overflow: hidden;
-    padding: 0 0.08em 0.24em;
-    isolation: isolate;
-    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.holographic-heading::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0.02em;
-    height: 0.12em;
-    pointer-events: none;
-    background: linear-gradient(90deg, var(--highlight), #4285F4 45%, #34A853 75%, transparent);
-    border-radius: 999px;
-    opacity: 0;
-    transform: translateX(-102%);
-    filter: blur(0.2px);
-    transition: opacity 0.25s ease;
-}
-
-.holographic-heading::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-        linear-gradient(90deg, transparent, rgba(153, 102, 255, 0.08), transparent),
-        radial-gradient(circle at 22% 55%, rgba(66, 133, 244, 0.16), transparent 34%);
-    opacity: 0;
-    transform: scaleX(0.86);
-    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.holographic-heading.visible::before,
-.holographic-heading:hover::before {
-    opacity: 1;
-    animation: headingSlotUnderline 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.holographic-heading.visible::after,
-.holographic-heading:hover::after {
-    opacity: 1;
-    transform: scaleX(1);
-}
-
-.holographic-heading:hover {
-    transform: translateY(-2px) scale(1.01);
-}
-
-.heading-laser-line {
-    position: relative;
-    display: inline-block;
-}
-
-.heading-laser-line::after {
-    content: '';
-    position: absolute;
-    bottom: -6px;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: linear-gradient(90deg, var(--highlight), #4285F4, transparent);
-    border-radius: 100px;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    box-shadow: 0 0 10px var(--highlight);
-}
-
-.section-header:hover .heading-laser-line::after,
-.section-header.visible .heading-laser-line::after {
-    transform: scaleX(1);
-}
-
-.split-char {
-    position: relative;
-    display: inline-block;
-    backface-visibility: hidden;
-    transform-style: preserve-3d;
-    opacity: 0;
-    overflow: hidden;
-    line-height: 1.22;
-    padding-bottom: 0.06em;
-    margin-bottom: -0.06em;
-    color: transparent;
-    background: linear-gradient(180deg, var(--text) 0%, var(--text) 46%, var(--highlight) 56%, #4285F4 100%);
-    background-size: 100% 240%;
-    background-position: 0 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    transform: translateY(112%) rotateX(-74deg);
-    transform-origin: 50% 0%;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-position 0.35s ease, filter 0.35s ease;
-    will-change: transform, opacity, filter, background-position;
-}
-
-.split-char::after {
-    content: attr(data-char);
-    position: absolute;
-    left: 0;
-    top: 0;
-    color: var(--highlight);
-    -webkit-text-fill-color: var(--highlight);
-    opacity: 0;
-    transform: translateY(-115%) rotateX(70deg);
-    filter: blur(5px);
-    pointer-events: none;
-}
-
-.split-space {
-    width: 0.28em;
-}
-
-.split-char.flip-in {
-    animation: charSlotRoll 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.split-char.flip-in::after {
-    animation: charSlotGhost 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes charSlotRoll {
-    0% {
-        opacity: 0;
-        transform: translateY(112%) rotateX(-74deg);
-        filter: blur(7px);
-        background-position: 0 100%;
-    }
-    55% {
-        opacity: 1;
-        transform: translateY(-12%) rotateX(12deg);
-        filter: blur(1px);
-        background-position: 0 50%;
-    }
-    78% {
-        transform: translateY(4%) rotateX(-4deg);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0) rotateX(0deg);
-        filter: blur(0);
-        background-position: 0 0;
-    }
-}
-
-@keyframes charSlotGhost {
-    0% {
-        opacity: 0.62;
-        transform: translateY(-115%) rotateX(70deg);
-        filter: blur(6px);
-    }
-    58% {
-        opacity: 0.28;
-        transform: translateY(8%) rotateX(0deg);
-        filter: blur(2px);
-    }
-    100% {
-        opacity: 0;
-        transform: translateY(82%) rotateX(-38deg);
-        filter: blur(8px);
-    }
-}
-
-@keyframes headingSlotUnderline {
-    0% {
-        transform: translateX(-102%);
-        opacity: 0;
-    }
-    18% {
-        opacity: 1;
-    }
-    100% {
-        transform: translateX(0);
-        opacity: 1;
-    }
-}
-
-.split-char:hover {
-    transform: translateY(-6px) scale(1.12) !important;
-    background-position: 0 100%;
-    text-shadow: 0 0 16px rgba(153, 102, 255, 0.58);
-}
+/* 14. Clean Static Section Titles (heading character animation removed) */
 
 /* 15. Normal Paragraph, Description & List Item Animations (OriginKit & AnimMaster) */
 p, li, .section-headline, .section-label, .education-meta, .experience-meta {
@@ -2969,11 +2791,7 @@ p, li, .section-headline, .section-label, .education-meta, .experience-meta {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .split-char,
-    .split-char.flip-in,
     .text-dust-reveal,
-    .holographic-heading::before,
-    .holographic-heading::after,
     .letter-wrap-up,
     .letter-wrap-down,
     .preloader-letter-shadow {

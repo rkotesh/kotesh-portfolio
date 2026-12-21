@@ -92,23 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.reveal-item').forEach(el => el.classList.add('visible'));
     }
 
-    // Slot-roll headings and body-copy reveals inspired by animated text and scroll-reveal UI kits.
-    const sectionHeadings = document.querySelectorAll('.split-flip-heading');
-    sectionHeadings.forEach(heading => {
-        const text = heading.textContent.trim();
-        heading.setAttribute('aria-label', text);
-        heading.innerHTML = '';
-
-        [...text].forEach((char, index) => {
-            const charEl = document.createElement('span');
-            charEl.className = char === ' ' ? 'split-char split-space' : 'split-char';
-            charEl.textContent = char === ' ' ? '\u00A0' : char;
-            charEl.dataset.char = char === ' ' ? '\u00A0' : char;
-            charEl.style.setProperty('--char-index', index);
-            heading.appendChild(charEl);
-        });
-    });
-
+    // Subtle body-copy scroll reveal (section titles remain static)
     const motionText = document.querySelectorAll(
         '.section-label, .section-headline, .about-text p, .highlight-card p, .experience-body p, .experience-body li, .education-body p, .education-body li, .certificate-info p, .project-info p, .contact-info p, .contact-email, .social-link, .otw-label, .otw-role'
     );
@@ -117,29 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
         el.style.setProperty('--copy-delay', `${Math.min(index % 4, 3) * 8}ms`);
     });
 
-    const showMotionElement = el => {
-        el.classList.add('visible');
-        if (el.classList.contains('split-flip-heading')) {
-            el.closest('.section-header')?.classList.add('visible');
-            el.querySelectorAll('.split-char').forEach((char, index) => {
-                char.style.animationDelay = `${index * 12}ms`;
-                char.classList.add('flip-in');
-            });
-        }
-    };
-
     if ('IntersectionObserver' in window) {
-        const headingObserver = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    showMotionElement(entry.target);
-                    headingObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.01, rootMargin: '0px 0px 120px 0px' });
-
-        sectionHeadings.forEach(heading => headingObserver.observe(heading));
-
         const copyObserver = new IntersectionObserver(entries => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -151,7 +113,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         motionText.forEach(el => copyObserver.observe(el));
     } else {
-        sectionHeadings.forEach(showMotionElement);
         motionText.forEach(el => el.classList.add('visible'));
     }
 
