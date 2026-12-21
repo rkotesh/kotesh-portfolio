@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Kinetic Light Preloader ("Ram")
+    // Kinetic Light Preloader ("Ram") - Fast non-blocking dismiss
     const preloader = document.getElementById('portfolioPreloader');
     if (preloader) {
         document.body.classList.add('preloader-active');
@@ -9,14 +9,14 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.classList.remove('preloader-active');
             setTimeout(() => {
                 if (preloader.parentNode) preloader.parentNode.removeChild(preloader);
-            }, 750);
+            }, 240);
         };
         
-        window.addEventListener('load', () => {
-            setTimeout(dismissPreloader, 900);
+        requestAnimationFrame(() => {
+            setTimeout(dismissPreloader, 120);
         });
         // Fallback safety timer
-        setTimeout(dismissPreloader, 2200);
+        setTimeout(dismissPreloader, 450);
     }
 
     // Dynamic year in footer
@@ -64,9 +64,10 @@ document.addEventListener('DOMContentLoaded', () => {
             entries.forEach(e => {
                 if (e.isIntersecting) {
                     e.target.classList.add('visible');
+                    observer.unobserve(e.target);
                 }
             });
-        }, { threshold: 0.05 });
+        }, { threshold: 0.01, rootMargin: '0px 0px 120px 0px' });
         reveals.forEach(el => observer.observe(el));
 
         // Staggered lists reveal (skills, projects, timeline, socials)
@@ -77,12 +78,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     children.forEach((child, index) => {
                         setTimeout(() => {
                             child.classList.add('visible');
-                        }, index * 28); // 28ms delay stagger
+                        }, index * 14);
                     });
                     staggerObserver.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.05 });
+        }, { threshold: 0.01, rootMargin: '0px 0px 120px 0px' });
         staggerContainers.forEach(container => staggerObserver.observe(container));
 
     } else {
@@ -113,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
     );
     motionText.forEach((el, index) => {
         el.classList.add('text-dust-reveal');
-        el.style.setProperty('--copy-delay', `${Math.min(index % 8, 7) * 18}ms`);
+        el.style.setProperty('--copy-delay', `${Math.min(index % 4, 3) * 8}ms`);
     });
 
     const showMotionElement = el => {
@@ -121,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (el.classList.contains('split-flip-heading')) {
             el.closest('.section-header')?.classList.add('visible');
             el.querySelectorAll('.split-char').forEach((char, index) => {
-                char.style.animationDelay = `${index * 20}ms`;
+                char.style.animationDelay = `${index * 12}ms`;
                 char.classList.add('flip-in');
             });
         }
@@ -135,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     headingObserver.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.01, rootMargin: '0px 0px 120px 0px' });
 
         sectionHeadings.forEach(heading => headingObserver.observe(heading));
 
@@ -146,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     copyObserver.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.08, rootMargin: '0px 0px 5% 0px' });
+        }, { threshold: 0.01, rootMargin: '0px 0px 120px 0px' });
 
         motionText.forEach(el => copyObserver.observe(el));
     } else {
@@ -208,15 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Hero Scroll Parallax Effect
-    const heroContent = document.querySelector('.hero-content');
-    window.addEventListener('scroll', () => {
-        const scrolled = window.scrollY;
-        if (heroContent && scrolled < window.innerHeight) {
-            heroContent.style.transform = `translateY(${scrolled * 0.16}px)`;
-            heroContent.style.opacity = 1 - scrolled / (window.innerHeight * 0.7);
-        }
-    });
+    // Hero content stays visible without fade-out gap while scrolling
 
 
 
@@ -658,17 +651,17 @@ class KoteshAI {
                 connections: '500+',
                 handle: 'sankula-koteswararao',
                 service: 'Web Development',
-                focus: 'Python and Django development, AI tools learning, project updates, and recruiter-facing career posts'
+                focus: 'Full-stack & backend development with Java, Python, Flask, Spring Boot, React.js, RESTful APIs, and MySQL'
             },
             githubStats: {
                 username: 'rkotesh',
-                publicRepos: '12',
+                publicRepos: '21',
                 followers: '3',
-                following: '8',
-                recentPushEvents: '42',
-                recentPullRequestEvents: '4',
-                activeRepos: ['college_website', 'ciet_erp', 'kotesh-portfolio', 'asset-management-spa'],
-                focus: 'Python, Django, REST APIs, React, MERN, and practical portfolio deployments'
+                following: '11',
+                recentPushEvents: '10',
+                recentPullRequestEvents: '0',
+                activeRepos: ['kotesh-portfolio', 'NotebookApp', 'ContactHub', 'habit_tracker'],
+                focus: 'Java, Spring Boot, Python/Flask, React/TypeScript web apps, and live Vercel deployments'
             },
             services: ['Web Development'],
             articles: [
@@ -1177,7 +1170,7 @@ class KoteshAI {
         const matchedProject = this.findProject(lowerQuery);
 
         if (this.containsAny(lowerQuery, ['open resume', 'download resume', 'resume download', 'get cv', 'download cv'])) {
-            window.open('./assets/Sankula_Koteswara_Rao_Resume.pdf', '_blank', 'noopener');
+            window.open('./assets/Koteswara_Rao_Sankula_Resume.pdf', '_blank', 'noopener');
         }
         
         // Help / greetings
@@ -1300,7 +1293,7 @@ class KoteshAI {
         // Resume / CV
         else if (intent === 'resume') {
             response = `Sure thing! You can download my resume using this link:\n\n` +
-                       `• [Download Sankula_Koteswara_Rao_Resume.pdf](./assets/Sankula_Koteswara_Rao_Resume.pdf)\n\n` +
+                       `• [Download Koteswara_Rao_Sankula_Resume.pdf](./assets/Koteswara_Rao_Sankula_Resume.pdf)\n\n` +
                        `I'm currently open to internships and full-time junior AI or web development roles!`;
             suggestions = ['Contact Kotesh', 'Show projects', 'What are your skills?'];
         }
@@ -1400,7 +1393,7 @@ class KoteshAI {
         }
     }
 
-    const particleCount = Math.min(Math.floor(window.innerWidth / 16), 70);
+    const particleCount = window.innerWidth <= 768 ? 16 : Math.min(Math.floor(window.innerWidth / 28), 36);
     for (let i = 0; i < particleCount; i++) {
         particles.push(new Particle());
     }
@@ -1439,8 +1432,9 @@ class KoteshAI {
     animate();
 })();
 
-// 2. Ultra-Fast Laser Trail Sparkles Canvas Engine (AnimMaster & Skiper UI)
+// 2. Ultra-Fast Laser Trail Sparkles Canvas Engine (Desktop Only)
 (function initLaserTrailCanvas() {
+    if (!window.matchMedia('(pointer: fine)').matches) return;
     const canvas = document.getElementById('laserTrailCanvas');
     if (!canvas) return;
 
@@ -1790,7 +1784,7 @@ window.addEventListener('click', e => {
         { g: 'Quick Actions', lbl: 'Copy Email',        sub: 'srkotesh23@gmail.com',       badge:'Copy',
           fn: function() { navigator.clipboard && navigator.clipboard.writeText('srkotesh23@gmail.com').then(function(){ showToast('Copied email!', '\u2713'); }); } },
         { g: 'Quick Actions', lbl: 'Download Resume',   sub: 'Latest PDF resume',          badge:'PDF',
-          fn: function() { var a=document.createElement('a'); a.href='./assets/Sankula_Koteswara_Rao_Resume.pdf'; a.download='Resume.pdf'; a.click(); showToast('Downloading...', '\u2193'); } },
+          fn: function() { var a=document.createElement('a'); a.href='./assets/Koteswara_Rao_Sankula_Resume.pdf'; a.download='Koteswara_Rao_Sankula_Resume.pdf'; a.click(); showToast('Downloading...', '\u2193'); } },
         { g: 'Quick Actions', lbl: 'Open LinkedIn',     sub: 'linkedin.com/in/sankula-koteswararao', badge:'Open',
           fn: function() { window.open('https://www.linkedin.com/in/sankula-koteswararao/','_blank'); } },
         { g: 'Quick Actions', lbl: 'Open GitHub',       sub: 'github.com/rkotesh',         badge:'Open',
