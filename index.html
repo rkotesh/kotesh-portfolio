@@ -14,9 +14,11 @@
     <meta name="twitter:title" content="Sankula Koteswara Rao | Portfolio">
     <meta name="twitter:description" content="AI & ML portfolio with projects, resume, achievements, and contact information.">
     <meta name="theme-color" content="#FAF6EE">
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+    <link rel="alternate icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d0d0d'/%3E%3Crect x='2.5' y='2.5' width='59' height='59' rx='13.5' fill='none' stroke='%23FAF6EE' stroke-opacity='0.18' stroke-width='1.5'/%3E%3Ctext x='32' y='40.5' text-anchor='middle' fill='%23FAF6EE' font-family='Georgia, serif' font-style='italic' font-weight='700' font-size='24'%3ERAM%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&display=swap" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -39,14 +41,6 @@
     </div>
 </div>
 
-<!-- High-Speed Cosmic Plasma Canvas Background (Next-Gen AnimMaster & Skiper UI) -->
-<canvas id="cosmicPlasmaCanvas"></canvas>
-<canvas id="laserTrailCanvas"></canvas>
-
-<!-- Ultra-Fast Precision Crosshair & Laser Reticle Cursor (Vengence UI Inspired) -->
-<div class="fast-cursor-crosshair" id="cursorCrosshair"></div>
-<div class="fast-cursor-halo" id="cursorHalo"></div>
-
 <!-- Scroll Progress Bar -->
 <div class="scroll-progress" id="scrollProgress"></div>
 
@@ -58,7 +52,9 @@
             Sankula <span>Koteswara Rao</span>
         </a>
         <div class="nav-links" id="navLinks">
+            <span class="nav-active-pill" id="navActivePill" aria-hidden="true"></span>
             <a href="#about">About</a>
+            <a href="#skills">Skills</a>
             <a href="#experience">Experience</a>
             <a href="#education">Education</a>
             <a href="#certificates">Certificates</a>
@@ -82,22 +78,23 @@
 
 <!-- HERO -->
 <section class="hero">
+    <div class="hero-ghost" aria-hidden="true">RAM</div>
     <div class="hero-content">
         <div class="hero-text-col">
             <div class="hero-intro-group">
                 <div class="hero-eyebrow">
                     <span class="dot"></span>
-                    <span class="typewriter-role" id="typewriterRole">Open to Opportunities</span>
+                    <span class="typewriter-role" id="typewriterRole">Software Developer</span>
                 </div>
                 <h1>
-                    <span class="text-wave" style="animation-delay: 0s">Building</span> 
-                    <span class="text-wave" style="animation-delay: 0.04s">intelligent</span><br>
-                    <span class="text-wave" style="animation-delay: 0.08s">solutions</span> 
-                    <span class="text-wave" style="animation-delay: 0.12s">with</span> 
-                    <span class="highlight glitch-text" data-text="AI & ML" style="animation-delay: 0.16s">AI &amp; ML</span><br>
-                    <span class="text-wave" style="animation-delay: 0.2s">&amp;</span> 
-                    <span class="text-wave" style="animation-delay: 0.24s">web</span> 
-                    <span class="text-wave" style="animation-delay: 0.28s">engineering</span>
+                    <span class="hero-word" style="animation-delay: 0s">Building</span> 
+                    <span class="hero-word" style="animation-delay: 0.04s">intelligent</span><br>
+                    <span class="hero-word" style="animation-delay: 0.08s">solutions</span> 
+                    <span class="hero-word" style="animation-delay: 0.12s">with</span> 
+                    <em class="hero-serif" style="animation-delay: 0.16s">AI &amp; ML</em><br>
+                    <span class="hero-word" style="animation-delay: 0.2s">&amp;</span> 
+                    <span class="hero-word" style="animation-delay: 0.24s">web</span> 
+                    <span class="hero-word" style="animation-delay: 0.28s">engineering.</span>
                 </h1>
                 <p class="hero-description">
                     Final-year B.Tech AI &amp; ML student, aspiring <strong>Python &amp; Django Developer</strong>. Building REST APIs, React interfaces, and scalable applications.
@@ -123,19 +120,41 @@
             </div>
         </div>
         <div class="hero-image-col">
-            <div class="hero-image-wrapper">
-                <!-- Floating Orbiting Tech Pills (OriginKit & Skiper UI Inspired) -->
-                <div class="floating-orbit-pill pill-python" data-speed="1.2">Python</div>
-                <div class="floating-orbit-pill pill-ai" data-speed="1.6">AI &amp; ML</div>
-                <div class="floating-orbit-pill pill-django" data-speed="1.4">Django</div>
-                <div class="floating-orbit-pill pill-react" data-speed="1.8">React</div>
+            <div class="hero-image-wrapper hero-name-wrapper" id="heroNameStage">
+                <!-- Floating Orbiting Tech Pills -->
+                <div class="floating-orbit-pill pill-python" data-speed="1.2"><b>01</b> Python</div>
+                <div class="floating-orbit-pill pill-ai" data-speed="1.6"><b>02</b> AI &amp; ML</div>
+                <div class="floating-orbit-pill pill-django" data-speed="1.4"><b>03</b> Django</div>
+                <div class="floating-orbit-pill pill-react" data-speed="1.8"><b>04</b> React</div>
 
-                <div class="hero-image-card water-bubble-frame">
-                    <img src="assets/profile_hero.jpg" alt="Sankula Koteswara Rao" class="hero-profile-img" fetchpriority="high" decoding="async">
+                <div class="hero-image-card water-bubble-frame hero-name-card">
+                    <div class="hero-name-grid-bg" aria-hidden="true"></div>
+                    <svg class="hero-name-orbit-ring" viewBox="0 0 320 320" aria-hidden="true">
+                        <defs>
+                            <path id="heroOrbitPath" d="M160 160m-134 0a134 134 0 1 1 268 0a134 134 0 1 1-268 0" />
+                        </defs>
+                        <text font-family="var(--font-mono)" font-size="9.5" letter-spacing="3.6" fill="currentColor">
+                            <textPath href="#heroOrbitPath">SOFTWARE DEVELOPER &bull; RAM KOTESWARA RAO &bull; PYTHON &bull; AI &amp; ML &bull;</textPath>
+                        </text>
+                    </svg>
+                    <span class="hero-corner hero-corner-tl" aria-hidden="true">+</span>
+                    <span class="hero-corner hero-corner-tr" aria-hidden="true">+</span>
+                    <span class="hero-corner hero-corner-bl" aria-hidden="true">+</span>
+                    <span class="hero-corner hero-corner-br" aria-hidden="true">+</span>
+
+                    <div class="hero-name-inner">
+                        <span class="hero-role-seal">
+                            <span class="seal-dot" aria-hidden="true"></span>
+                            Software Developer
+                        </span>
+                        <div class="hero-name-display" aria-label="Ram Koteswara Rao">
+                            <span class="hero-name-first" data-text="Ram">Ram</span>
+                            <em class="hero-name-rest">Koteswara<br>Rao</em>
+                        </div>
+                        <div class="hero-name-rule" aria-hidden="true"></div>
+                        <span class="hero-name-meta">Sankula &middot; CIET &rsquo;27 &middot; India</span>
+                    </div>
                     <div class="hero-image-sheen"></div>
-                </div>
-                <div class="hero-image-badge">
-                    <span class="badge-dot"></span> AI &amp; Full Stack Engineer
                 </div>
             </div>
         </div>
@@ -146,8 +165,8 @@
 <section id="about">
     <div class="section-header">
         <div>
-            <p class="section-label">Who I Am</p>
-            <h2 class="section-title">About Me</h2>
+            <p class="section-label"><b>01</b><span aria-hidden="true">—</span><span>About</span></p>
+            <h2 class="section-title"><span class="rv-mask"><span>A little</span></span><span class="rv-mask" style="--i: 1;"><span><em>about me.</em></span></span></h2>
         </div>
     </div>
     <div class="about-grid">
@@ -158,58 +177,54 @@
             <p>
                 Currently pursuing my <strong>B.Tech in AI &amp; ML</strong> at Chalapathi Institute Of Engineering &amp; Technology with an 8.03 CGPA, I focus on Python programming, Flask/Django systems, full-stack development, and practical AI workflows.
             </p>
-            
-            <div class="skills-categories stagger-reveal">
-                <div class="skills-category reveal-item">
-                    <h5>Languages</h5>
-                    <div class="skills-tags">
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">HTML &amp; CSS</span>
-                        <span class="skill-tag">JavaScript</span>
-                    </div>
-                </div>
-                <div class="skills-category reveal-item">
-                    <h5>Web Frameworks</h5>
-                    <div class="skills-tags">
-                        <span class="skill-tag">React.js</span>
-                        <span class="skill-tag">Django</span>
-                        <span class="skill-tag">Flask</span>
-                        <span class="skill-tag">REST APIs</span>
-                        <span class="skill-tag">Bootstrap</span>
-                    </div>
-                </div>
-                <div class="skills-category reveal-item">
-                    <h5>Tools & Specializations</h5>
-                    <div class="skills-tags">
-                        <span class="skill-tag">Git &amp; GitHub</span>
-                        <span class="skill-tag">AI Tools</span>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
-    <div class="about-highlights stagger-reveal" style="margin-top: 4rem;">
-        <div class="highlight-card reveal-item spotlight-card">
-            <div class="icon">⚡</div>
-            <h4>AI Tools Specialist</h4>
-            <p>Utilizing AI workflows to build high-performance web systems and SaaS platforms.</p>
+</section>
+
+<!-- SKILLS (INTERACTIVE PERIODIC TABLE) -->
+<section id="skills">
+    <div class="section-header">
+        <div>
+            <p class="section-label"><b>02</b><span aria-hidden="true">—</span><span>Skills</span></p>
+            <h2 class="section-title"><span class="rv-mask"><span>The periodic table</span></span><span class="rv-mask" style="--i: 1;"><span><em>of my stack.</em></span></span></h2>
+            <p class="section-headline skills-pt-meta">10 skills &middot; 4 families, from my résumé &amp; projects</p>
         </div>
-        <div class="highlight-card reveal-item spotlight-card">
-            <div class="icon">💻</div>
-            <h4>Web Development Service</h4>
-            <p>Offering web development support for responsive portfolios, business sites, dashboards, and Python-backed apps.</p>
-        </div>
-        <div class="highlight-card reveal-item spotlight-card">
-            <div class="icon">🎓</div>
-            <h4>CIET Student</h4>
-            <p>Currently pursuing a B.Tech degree with a solid 8.03 CGPA and hands-on academic work.</p>
-        </div>
-        <div class="highlight-card reveal-item spotlight-card">
-            <div class="icon">in</div>
-            <h4>LinkedIn Presence</h4>
-            <p>Growing professional profile with 735 followers, 500+ connections, technical articles, and project updates.</p>
-        </div>
-        
+    </div>
+
+    <div class="skills-pt-filters" id="skillsPtFilters" role="group" aria-label="Filter skills by family">
+        <button type="button" class="sk-chip" data-family="All" aria-pressed="true">All</button>
+        <button type="button" class="sk-chip" data-family="Languages" aria-pressed="false">Languages</button>
+        <button type="button" class="sk-chip" data-family="Web Frameworks" aria-pressed="false">Web Frameworks</button>
+        <button type="button" class="sk-chip" data-family="Backend &amp; APIs" aria-pressed="false">Backend &amp; APIs</button>
+        <button type="button" class="sk-chip" data-family="AI &amp; Tools" aria-pressed="false">AI &amp; Tools</button>
+    </div>
+
+    <div class="skills-pt-wrap">
+        <ul class="skills-pt-grid" id="skillsPtGrid" aria-label="Skills periodic table">
+            <li><button type="button" class="sk-tile sel" data-skill="python" data-family="Languages"><span class="sk-z" aria-hidden="true">1</span><span class="sk-sym" aria-hidden="true">Py</span><span class="sk-name">Python</span><span class="sk-fam">Languages</span></button></li>
+            <li><button type="button" class="sk-tile" data-skill="javascript" data-family="Languages"><span class="sk-z" aria-hidden="true">2</span><span class="sk-sym" aria-hidden="true">Js</span><span class="sk-name">JavaScript</span><span class="sk-fam">Languages</span></button></li>
+            <li><button type="button" class="sk-tile" data-skill="htmlcss" data-family="Languages"><span class="sk-z" aria-hidden="true">3</span><span class="sk-sym" aria-hidden="true">Ht</span><span class="sk-name">HTML &amp; CSS</span><span class="sk-fam">Languages</span></button></li>
+            <li><button type="button" class="sk-tile" data-skill="react" data-family="Web Frameworks"><span class="sk-z" aria-hidden="true">4</span><span class="sk-sym" aria-hidden="true">Re</span><span class="sk-name">React.js</span><span class="sk-fam">Web Frameworks</span></button></li>
+            <li><button type="button" class="sk-tile" data-skill="django" data-family="Web Frameworks"><span class="sk-z" aria-hidden="true">5</span><span class="sk-sym" aria-hidden="true">Dj</span><span class="sk-name">Django</span><span class="sk-fam">Web Frameworks</span></button></li>
+            <li><button type="button" class="sk-tile" data-skill="flask" data-family="Web Frameworks"><span class="sk-z" aria-hidden="true">6</span><span class="sk-sym" aria-hidden="true">Fl</span><span class="sk-name">Flask</span><span class="sk-fam">Web Frameworks</span></button></li>
+            <li><button type="button" class="sk-tile" data-skill="bootstrap" data-family="Web Frameworks"><span class="sk-z" aria-hidden="true">7</span><span class="sk-sym" aria-hidden="true">Bs</span><span class="sk-name">Bootstrap</span><span class="sk-fam">Web Frameworks</span></button></li>
+            <li><button type="button" class="sk-tile" data-skill="restapi" data-family="Backend &amp; APIs"><span class="sk-z" aria-hidden="true">8</span><span class="sk-sym" aria-hidden="true">Ap</span><span class="sk-name">REST APIs</span><span class="sk-fam">Backend &amp; APIs</span></button></li>
+            <li><button type="button" class="sk-tile" data-skill="git" data-family="AI &amp; Tools"><span class="sk-z" aria-hidden="true">9</span><span class="sk-sym" aria-hidden="true">Gh</span><span class="sk-name">Git &amp; GitHub</span><span class="sk-fam">AI &amp; Tools</span></button></li>
+            <li><button type="button" class="sk-tile" data-skill="aitools" data-family="AI &amp; Tools"><span class="sk-z" aria-hidden="true">10</span><span class="sk-sym" aria-hidden="true">Ai</span><span class="sk-name">AI Tools</span><span class="sk-fam">AI &amp; Tools</span></button></li>
+        </ul>
+
+        <aside class="skills-pt-inspector" id="skillsPtInspector" aria-live="polite" aria-label="Selected skill details">
+            <div class="sk-insp-logo" id="skInspLogo"></div>
+            <h3 id="skInspName">Python</h3>
+            <p class="sk-insp-fam" id="skInspFam">Languages</p>
+            <div class="sk-insp-usage">
+                <b>Where it shows up</b>
+                <ul id="skInspList">
+                    <li>Flipkart Launchpad Internship</li>
+                    <li>ELMS, Hospital Chatbot &amp; Automation</li>
+                </ul>
+            </div>
+        </aside>
     </div>
 </section>
 
@@ -217,12 +232,13 @@
 <section id="experience">
     <div class="section-header">
         <div>
-            <p class="section-label">Professional Experience</p>
-            <h2 class="section-title">Work Experience</h2>
+            <p class="section-label"><b>03</b><span aria-hidden="true">—</span><span>Experience</span></p>
+            <h2 class="section-title"><span class="rv-mask"><span>Work</span></span><span class="rv-mask" style="--i: 1;"><span><em>experience.</em></span></span></h2>
             <p class="section-headline">My professional roles, internships, and agency founding work.</p>
         </div>
     </div>
     <div class="experience-timeline stagger-reveal">
+        <span class="spine-l" aria-hidden="true"></span><span class="spine-p" aria-hidden="true"></span>
         <!-- AUTO_EXPERIENCE_MARKER -->
          <div class="experience-card reveal-item border-beam-card spotlight-card">
             <div class="experience-meta">
@@ -255,12 +271,13 @@
 <section id="education">
     <div class="section-header">
         <div>
-            <p class="section-label">My Journey</p>
-            <h2 class="section-title">Education &amp; Training</h2>
+            <p class="section-label"><b>04</b><span aria-hidden="true">—</span><span>Education</span></p>
+            <h2 class="section-title"><span class="rv-mask"><span>The path</span></span><span class="rv-mask" style="--i: 1;"><span><em>so far.</em></span></span></h2>
             <p class="section-headline">Academic foundation and specialized certifications in engineering, AI, and full-stack development.</p>
         </div>
     </div>
     <div class="education-timeline stagger-reveal">
+        <span class="spine-l" aria-hidden="true"></span><span class="spine-p" aria-hidden="true"></span>
         <!-- AUTO_EDUCATION_MARKER -->
         <div class="education-card reveal-item border-beam-card spotlight-card">
             <div class="education-meta">
@@ -327,8 +344,8 @@
 <section id="certificates">
     <div class="section-header">
         <div>
-            <p class="section-label">Credentials</p>
-            <h2 class="section-title">Certifications</h2>
+            <p class="section-label"><b>05</b><span aria-hidden="true">—</span><span>Credentials</span></p>
+            <h2 class="section-title"><span class="rv-mask"><span>Always</span></span><span class="rv-mask" style="--i: 1;"><span><em>learning.</em></span></span></h2>
             <p class="section-headline">Verified accomplishments, internship completions, and specialized credentials.</p>
         </div>
     </div>
@@ -389,8 +406,8 @@
 <section id="brands">
     <div class="section-header">
         <div>
-            <p class="section-label">Expertise</p>
-            <h2 class="section-title">Technologies &amp; Tools</h2>
+            <p class="section-label"><b>06</b><span aria-hidden="true">—</span><span>Technologies</span></p>
+            <h2 class="section-title"><span class="rv-mask"><span>Tools of</span></span><span class="rv-mask" style="--i: 1;"><span><em>my stack.</em></span></span></h2>
             <p class="section-headline">Languages, libraries, databases, and environments I use to build smart software solutions.</p>
         </div>
     </div>
@@ -416,11 +433,11 @@
 <section id="linkedin">
     <div class="section-header">
         <div>
-            <p class="section-label">LinkedIn Presence</p>
-            <h2 class="section-title">Professional Network</h2>
+            <p class="section-label"><b>07</b><span aria-hidden="true">—</span><span>LinkedIn</span></p>
+            <h2 class="section-title"><span class="rv-mask"><span>Professional</span></span><span class="rv-mask" style="--i: 1;"><span><em>network.</em></span></span></h2>
             <p class="section-headline">Professional profile for Sankula Koteswara Rao with project updates, technical learning posts, web development service positioning, and recruiter-friendly career context.</p>
         </div>
-        <a href="https://www.linkedin.com/in/sankula-koteswararao/" target="_blank" class="section-link">View LinkedIn Profile -></a>
+        <a href="https://www.linkedin.com/in/sankula-koteswararao/" target="_blank" class="section-link">View LinkedIn Profile ↗</a>
     </div>
 
     <div class="linkedin-overview reveal">
@@ -516,11 +533,11 @@
 <section id="github">
     <div class="section-header">
         <div>
-            <p class="section-label">GitHub Activity</p>
-            <h2 class="section-title">Open Source</h2>
+            <p class="section-label"><b>08</b><span aria-hidden="true">—</span><span>GitHub</span></p>
+            <h2 class="section-title"><span class="rv-mask"><span>Open</span></span><span class="rv-mask" style="--i: 1;"><span><em>source.</em></span></span></h2>
             <p class="section-headline">Current public GitHub snapshot for @rkotesh: Java, Spring Boot, Python/Flask, React/TypeScript web apps, and live Vercel deployments.</p>
         </div>
-        <a href="https://github.com/rkotesh" target="_blank" class="section-link">View GitHub Profile -></a>
+        <a href="https://github.com/rkotesh" target="_blank" class="section-link">View GitHub Profile ↗</a>
     </div>
 
     <div class="github-overview reveal">
@@ -626,22 +643,25 @@
 </section>
 
 <!-- PROJECTS -->
-<section id="projects">
+<section id="projects" data-view="spatial">
     <div class="section-header">
         <div>
-            <p class="section-label">Featured Work</p>
-            <h2 class="section-title">Projects</h2>
+            <p class="section-label"><b>09</b><span aria-hidden="true">—</span><span>Selected work</span></p>
+            <h2 class="section-title"><span class="rv-mask"><span>Things</span></span><span class="rv-mask" style="--i: 1;"><span><em>I&rsquo;ve built.</em></span></span></h2>
             <p class="section-headline">Real projects I built, utilizing Python automation, web development, REST APIs, Flask, Django, and AI/chatbot integrations.</p>
         </div>
+        <div class="projects-view-switch" id="projectsViewSwitch" role="group" aria-label="Switch project viewing perspective">
+            <button type="button" class="pv-btn" data-view="spatial" aria-pressed="true">Spatial Grid</button>
+            <button type="button" class="pv-btn" data-view="stage" aria-pressed="false">3D Perspective</button>
+            <button type="button" class="pv-btn" data-view="index" aria-pressed="false">Index Matrix</button>
+        </div>
     </div>
-    <div class="projects-grid stagger-reveal">
-        <div class="project-card featured reveal-item border-beam-card perspective-tilt spotlight-card" data-project="rolla_ai">
-            <div class="card-specular-glare"></div>
-            <span class="featured-badge">✨ Featured Agency</span>
+    <div class="projects-grid stagger-reveal" id="projectsGridView">
+        <div class="project-card reveal-item spotlight-card" data-project="rolla_ai">
             <div class="project-info">
-                <h4 style="color: #534AB7; font-weight: 700; display: flex; align-items: center; gap: 0.75rem;">
-                    <img src="assets/rolla-logo.png" alt="Rolla Logo" style="width: 28px; height: 28px; border-radius: 50%; object-fit: cover;">
-                    &middot; Rolla AI
+                <h4 style="display: flex; align-items: center; gap: 0.65rem;">
+                    <img src="assets/rolla-logo.png" alt="Rolla Logo" style="width: 24px; height: 24px; border-radius: 50%; object-fit: cover;">
+                    Rolla AI
                 </h4>
                 <p>A professional digital agency and SaaS application development platform. Designed and built from scratch with custom animations, glassmorphism, fully responsive UI/UX, and complete SEO optimization.</p>
                 <div class="project-tags">
@@ -649,7 +669,7 @@
                     <span>Django</span>
                 </div>
                 <div class="project-links">
-                    <a href="https://rolla-ai.vercel.app/" target="_blank" class="project-link" style="border-color: #534AB7; color: #534AB7; font-weight: 700; background: rgba(83, 74, 183, 0.06);">Live Demo ↗</a>
+                    <a href="https://rolla-ai.vercel.app/" target="_blank" class="project-link project-link-primary">Live Demo ↗</a>
                     <a href="https://github.com/rkotesh/rolla-ai" target="_blank" class="project-link">GitHub ↗</a>
                 </div>
             </div>
@@ -968,13 +988,15 @@
         
         <!-- AUTO_PROJECTS_MARKER -->
     </div>
+    <div class="projects-stage-view is-hidden" id="projectsStageView" aria-label="3D perspective project deck"></div>
+    <div class="projects-index-view is-hidden" id="projectsIndexView" aria-label="Projects editorial index"></div>
 </section>
 
 <!-- OPEN TO WORK -->
 <section id="open-to-work">
     <div class="otw-container reveal">
-        <p class="otw-label">Open to Opportunities</p>
-        <h2>Let's build something<br>intelligent together.</h2>
+        <p class="otw-label">Next — Available for opportunities</p>
+        <h2>Let&rsquo;s build something<br><em>intelligent together.</em></h2>
         <div class="otw-roles">
             <span class="otw-role special">AI Tools Specialist</span>
             <span class="otw-role">Python Programmer</span>
@@ -987,18 +1009,33 @@
 
 <!-- CONTACT -->
 <section id="contact">
-    <div class="section-header">
+    <div class="section-header contact-section-header">
         <div>
-            <p class="section-label">Get in Touch</p>
-            <h2 class="section-title">Contact</h2>
+            <p class="section-label"><b>10</b><span aria-hidden="true">—</span><span>Contact</span></p>
+            <h2 class="section-title contact-big-title">
+                <span class="ln" data-hop-text="Let’s build">Let&rsquo;s build</span>
+                <span class="ln"><em><span data-hop-text="something together.">something together.</span></em></span>
+            </h2>
             <p class="section-headline">Have an internship, project collaboration, or just want to connect? I'd love to hear from you.</p>
+        </div>
+        <div class="contact-stamp-badge" aria-hidden="true">
+            <svg viewBox="0 0 150 150">
+                <defs><path id="contactCirc" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0" /></defs>
+                <text font-family="var(--font-mono)" font-size="11.5" letter-spacing="3.2" fill="currentColor">
+                    <textPath href="#contactCirc">say hello • say hello • say hello • say hello •</textPath>
+                </text>
+            </svg>
+            <span>↗</span>
         </div>
     </div>
     <div class="contact-grid">
         <div class="contact-info reveal">
             <h3>Let's connect and create<br>something awesome.</h3>
             <p>Whether you're looking for a Python &amp; Django developer, web development service, AI &amp; ML engineer, frontend developer, or project collaborator, feel free to reach out.</p>
-            <a href="mailto:srkotesh23@gmail.com" class="contact-email">srkotesh23@gmail.com</a>
+            <div class="contact-email-row">
+                <a href="mailto:srkotesh23@gmail.com" class="contact-email">srkotesh23@gmail.com</a>
+                <button type="button" class="contact-copy-btn" id="copyEmailBtn" aria-label="Copy email address">Copy</button>
+            </div>
             <div class="socials-grid stagger-reveal" style="margin-top: 2rem;">
                 <a href="https://www.linkedin.com/in/sankula-koteswararao/" target="_blank" class="social-link reveal-item">
                     <span class="s-icon">in</span>

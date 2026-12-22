@@ -54,9 +54,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // IntersectionObserver for Scroll Reveal & Staggered items
+    // IntersectionObserver for Scroll Reveal, Editorial Mask Reveal & Staggered items
     const reveals = document.querySelectorAll('.reveal');
     const staggerContainers = document.querySelectorAll('.stagger-reveal');
+    const rvMasks = document.querySelectorAll('.rv-mask');
 
     if ('IntersectionObserver' in window) {
         // Standard single elements reveal
@@ -69,6 +70,17 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }, { threshold: 0.01, rootMargin: '0px 0px 120px 0px' });
         reveals.forEach(el => observer.observe(el));
+
+        // Editorial heading wipe reveal (.rv-mask -> .is-in)
+        const maskObserver = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('is-in');
+                    maskObserver.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.02, rootMargin: '0px 0px 100px 0px' });
+        rvMasks.forEach(el => maskObserver.observe(el));
 
         // Staggered lists reveal (skills, projects, timeline, socials)
         const staggerObserver = new IntersectionObserver((entries) => {
@@ -89,6 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
         // Fallback for older browsers
         reveals.forEach(el => el.classList.add('visible'));
+        rvMasks.forEach(el => el.classList.add('is-in'));
         document.querySelectorAll('.reveal-item').forEach(el => el.classList.add('visible'));
     }
 
@@ -136,7 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
             el.style.setProperty('--card-y', `${glowY}px`);
         });
         el.addEventListener('mouseleave', () => {
-            el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
+            el.style.transform = '';
             el.style.transition = 'transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s, box-shadow 0.3s';
         });
     });
@@ -177,7 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Project detail data
     const projectDb = {
         rolla_ai: {
-            title: "Rolla AI — Digital Agency",
+            title: "Rolla AI — SaaS & Web Platform",
             tags: ["MERN Stack", "Django", "Next.js", "Tailwind CSS", "SEO & Analytics"],
             description: "A premium, professional digital web agency and custom software development platform. Built with sub-second page performance, modern glassmorphic designs, responsive UI/UX architectures, and highly optimized SEO structures.",
             highlights: [
@@ -1393,109 +1406,7 @@ class KoteshAI {
     animate();
 })();
 
-// 2. Ultra-Fast Laser Trail Sparkles Canvas Engine (Desktop Only)
-(function initLaserTrailCanvas() {
-    if (!window.matchMedia('(pointer: fine)').matches) return;
-    const canvas = document.getElementById('laserTrailCanvas');
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-    let width, height;
-    let trail = [];
-
-    function resize() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    window.addEventListener('mousemove', e => {
-        trail.push({
-            x: e.clientX,
-            y: e.clientY,
-            size: Math.random() * 4 + 2,
-            alpha: 1,
-            vx: (Math.random() - 0.5) * 1.5,
-            vy: (Math.random() - 0.5) * 1.5
-        });
-        if (trail.length > 25) trail.shift();
-    });
-
-    function drawTrail() {
-        ctx.clearRect(0, 0, width, height);
-
-        for (let i = 0; i < trail.length; i++) {
-            const p = trail[i];
-            p.x += p.vx;
-            p.y += p.vy;
-            p.alpha *= 0.92;
-            p.size *= 0.94;
-
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, Math.max(0.5, p.size), 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(153, 102, 255, ${p.alpha})`;
-            ctx.shadowBlur = 10;
-            ctx.shadowColor = '#9966ff';
-            ctx.fill();
-            ctx.shadowBlur = 0;
-        }
-
-        trail = trail.filter(p => p.alpha > 0.05);
-        requestAnimationFrame(drawTrail);
-    }
-    drawTrail();
-})();
-
-// 3. Ultra-Fast Precision Crosshair & Laser Reticle Cursor Engine (Vengence UI Inspired)
-(function initFastPrecisionCursor() {
-    const crosshair = document.getElementById('cursorCrosshair');
-    const halo = document.getElementById('cursorHalo');
-    if (!crosshair || !halo) return;
-
-    let targetX = -100, targetY = -100;
-    let haloX = -100, haloY = -100;
-
-    // Zero Latency Core Crosshair
-    window.addEventListener('mousemove', e => {
-        targetX = e.clientX;
-        targetY = e.clientY;
-        crosshair.style.left = `${targetX}px`;
-        crosshair.style.top = `${targetY}px`;
-    });
-
-    // High-Speed 0.35 Spring Lerp Outer Halo
-    function loop() {
-        haloX += (targetX - haloX) * 0.35;
-        haloY += (targetY - haloY) * 0.35;
-        halo.style.left = `${haloX}px`;
-        halo.style.top = `${haloY}px`;
-        requestAnimationFrame(loop);
-    }
-    loop();
-
-    // Hover state on all interactive cards, links, buttons
-    const hoverTargets = document.querySelectorAll('a, button, .project-card, .highlight-card, .education-card, .experience-card, .certificate-card, .skills-category, .social-link, .contact-form-card, .skill-tag');
-    hoverTargets.forEach(el => {
-        el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-        el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
-    });
-})();
-
-// 4. Click Water Ripple Effect
-window.addEventListener('click', e => {
-    if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
-
-    const ripple = document.createElement('div');
-    ripple.className = 'click-ripple';
-    ripple.style.left = `${e.clientX}px`;
-    ripple.style.top = `${e.clientY}px`;
-    document.body.appendChild(ripple);
-
-    setTimeout(() => {
-        ripple.remove();
-    }, 650);
-});
+// 2-4. Legacy cosmic/laser/ripple cursor effects removed in favor of editorial ink motion
 
 // 5. Interactive Text Scramble Decoder (Skiper UI & Vengence UI)
 (function initTextScramble() {
@@ -1559,10 +1470,10 @@ window.addEventListener('click', e => {
     if (!el) return;
 
     const roles = [
-        "Open to Opportunities",
+        "Software Developer",
         "Python & Django Developer",
-        "Full Stack Web Engineer",
-        "Flipkart Launchpad Intern"
+        "Open to Opportunities",
+        "Ex-Flipkart Python Intern"
     ];
 
     let roleIdx = 0;
@@ -1827,7 +1738,7 @@ window.addEventListener('click', e => {
     });
 
 
-    // 7. Mobile Bottom Navigation Active Tracker & Search Trigger
+    // 7. Mobile Bottom Navigation + Desktop Sliding Pill Active Tracker & Search Trigger
     var mobNavSearch = document.getElementById('mobNavSearch');
     if (mobNavSearch) {
         mobNavSearch.addEventListener('click', open);
@@ -1835,8 +1746,27 @@ window.addEventListener('click', e => {
 
     var mobNavItems = document.querySelectorAll('.mobile-bottom-nav .mob-nav-item[data-section]');
     var sectionsToTrack = ['about', 'experience', 'projects', 'contact'];
+    var desktopNavAnchors = Array.prototype.slice.call(document.querySelectorAll('#navLinks > a[href^="#"]'));
+    var navActivePill = document.getElementById('navActivePill');
+    var desktopSectionIds = desktopNavAnchors.map(function(a) {
+        return a.getAttribute('href').slice(1);
+    });
 
-    window.addEventListener('scroll', function() {
+    function moveNavPill(activeLink) {
+        if (!navActivePill) return;
+        if (!activeLink || window.innerWidth <= 968) {
+            navActivePill.style.opacity = '0';
+            return;
+        }
+        navActivePill.style.opacity = '1';
+        navActivePill.style.width = activeLink.offsetWidth + 'px';
+        navActivePill.style.transform = 'translateX(' + activeLink.offsetLeft + 'px)';
+    }
+
+    // 8. Scroll-Drawn Timeline Spine Progress (--p + .lit)
+    var timelines = Array.prototype.slice.call(document.querySelectorAll('.experience-timeline, .education-timeline'));
+
+    function updateScrollEffects() {
         var scrollY = window.scrollY + 220;
         var currentSec = 'about';
         sectionsToTrack.forEach(function(id) {
@@ -1846,12 +1776,391 @@ window.addEventListener('click', e => {
             }
         });
         mobNavItems.forEach(function(item) {
-            if (item.dataset.section === currentSec) {
-                item.classList.add('active');
-            } else {
-                item.classList.remove('active');
+            item.classList.toggle('active', item.dataset.section === currentSec);
+        });
+
+        // Desktop sliding nav pill tracker
+        var activeDesktopId = '';
+        desktopSectionIds.forEach(function(id) {
+            var sec = document.getElementById(id);
+            if (sec && sec.offsetTop <= window.scrollY + 240) {
+                activeDesktopId = id;
             }
         });
+        var matchedAnchor = null;
+        desktopNavAnchors.forEach(function(a) {
+            var isMatch = a.getAttribute('href') === '#' + activeDesktopId;
+            a.classList.toggle('active', isMatch);
+            if (isMatch) matchedAnchor = a;
+        });
+        moveNavPill(matchedAnchor);
+
+        // Timeline scroll spine progress
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        timelines.forEach(function(tl) {
+            var rect = tl.getBoundingClientRect();
+            if (!rect.height) return;
+            var raw = (vh * 0.65 - rect.top) / rect.height;
+            var p = Math.max(0, Math.min(1, raw));
+            tl.style.setProperty('--p', p.toFixed(4));
+            var drawnPx = p * tl.offsetHeight;
+            tl.querySelectorAll('.experience-card, .education-card').forEach(function(card) {
+                card.classList.toggle('lit', drawnPx >= card.offsetTop + 12);
+            });
+        });
+    }
+
+    var scrollTicking = false;
+    window.addEventListener('scroll', function() {
+        if (!scrollTicking) {
+            scrollTicking = true;
+            requestAnimationFrame(function() {
+                updateScrollEffects();
+                scrollTicking = false;
+            });
+        }
     }, { passive: true });
+    window.addEventListener('resize', updateScrollEffects, { passive: true });
+    updateScrollEffects();
+
+    // 9. Kinetic Contact Letter-Hop Headline
+    document.querySelectorAll('[data-hop-text]').forEach(function(el) {
+        var text = el.getAttribute('data-hop-text') || el.textContent || '';
+        el.innerHTML = '';
+        Array.prototype.forEach.call(text, function(ch, i) {
+            var span = document.createElement('span');
+            span.className = 'hop-c';
+            span.style.setProperty('--i', String(i));
+            span.innerHTML = ch === ' ' ? '&nbsp;' : ch;
+            span.addEventListener('pointerenter', function() {
+                span.classList.add('hop');
+                clearTimeout(span._hopTimer);
+                span._hopTimer = setTimeout(function() {
+                    span.classList.remove('hop');
+                }, 480);
+            });
+            el.appendChild(span);
+        });
+    });
+
+    // 10. Copy Email Editorial Button
+    var copyEmailBtn = document.getElementById('copyEmailBtn');
+    if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', function() {
+            var email = 'srkotesh23@gmail.com';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).then(function() {
+                    copyEmailBtn.textContent = 'Copied \u2713';
+                    copyEmailBtn.classList.add('copied');
+                    showToast('Copied ' + email, '\u2713');
+                    clearTimeout(copyEmailBtn._copyTimer);
+                    copyEmailBtn._copyTimer = setTimeout(function() {
+                        copyEmailBtn.textContent = 'Copy';
+                        copyEmailBtn.classList.remove('copied');
+                    }, 2000);
+                }).catch(function() {});
+            }
+        });
+    }
+
+    // 11. Interactive Skills Periodic Table & Inspector
+    var skillsGrid = document.getElementById('skillsPtGrid');
+    var skillsFilters = document.getElementById('skillsPtFilters');
+    var inspName = document.getElementById('skInspName');
+    var inspFam = document.getElementById('skInspFam');
+    var inspLogo = document.getElementById('skInspLogo');
+    var inspList = document.getElementById('skInspList');
+
+    if (skillsGrid && inspName && inspFam && inspLogo && inspList) {
+        var SKILL_DATA = {
+            python: {
+                name: 'Python',
+                family: 'Languages',
+                glow: 'rgba(55, 118, 171, 0.14)',
+                usedIn: ['Flipkart Launchpad Internship', 'ELMS, Hospital Chatbot & Automation System', 'Inventory & Billing System'],
+                svg: '<svg viewBox="0 0 64 64" fill="none"><path d="M31.6 6C18.3 6 19.2 11.8 19.2 11.8l.02 6h12.6v1.8H14.2S6 18.7 6 31.8s7.2 12.6 7.2 12.6h4.3v-6.1s-.2-7.2 7-7.2h12.1s6.8.1 6.8-6.6V13.2S44.4 6 31.6 6zm-6.7 4.2a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4z" fill="#3776AB"/><path d="M32.4 58c13.3 0 12.4-5.8 12.4-5.8l-.02-6h-12.6v-1.8h17.6S58 45.3 58 32.2s-7.2-12.6-7.2-12.6h-4.3v6.1s.2 7.2-7 7.2H27.4s-6.8-.1-6.8 6.6v11.3S19.6 58 32.4 58zm6.7-4.2a2.2 2.2 0 110-4.4 2.2 2.2 0 010 4.4z" fill="#FFD43B"/></svg>'
+            },
+            javascript: {
+                name: 'JavaScript',
+                family: 'Languages',
+                glow: 'rgba(247, 223, 30, 0.2)',
+                usedIn: ['Rolla AI Interactive Web Systems', 'NotebookApp & ContactHub', 'Personal Developer Portfolio UI'],
+                svg: '<svg viewBox="0 0 64 64" fill="none"><rect x="6" y="6" width="52" height="52" rx="10" fill="#F7DF1E"/><path d="M29.4 44.5c0 4.7-2.8 6.9-6.8 6.9-3.6 0-5.7-1.9-6.8-4.2l3.7-2.2c.7 1.3 1.4 2.3 2.9 2.3 1.5 0 2.4-.6 2.4-2.9V28.5h4.6v16zm14.9 6.9c-4.3 0-7.1-2-8.4-4.7l3.7-2.1c1 1.6 2.3 2.8 4.6 2.8 1.9 0 3.2-1 3.2-2.3 0-1.6-1.3-2.2-3.4-3.1l-1.2-.5c-3.4-1.4-5.7-3.3-5.7-7.1 0-3.5 2.7-6.2 6.9-6.2 3 0 5.2 1 6.7 3.8l-3.7 2.4c-.8-1.5-1.7-2.1-3-2.1-1.4 0-2.3.9-2.3 2.1 0 1.5.9 2 3 2.9l1.2.5c4 1.7 6.3 3.5 6.3 7.4 0 4.2-3.3 6.5-7.9 6.5z" fill="#0d0d0d"/></svg>'
+            },
+            htmlcss: {
+                name: 'HTML & CSS',
+                family: 'Languages',
+                glow: 'rgba(38, 77, 228, 0.14)',
+                usedIn: ['Editorial Portfolio Architecture', 'Responsive Grid & Keyframe Systems', 'Landing Pages & Dashboards'],
+                svg: '<svg viewBox="0 0 64 64" fill="none"><path d="M12 8h40l-3.6 41L32 54l-16.4-5L12 8z" fill="#264DE4"/><path d="M32 11.6v38.8l13.2-4L48 11.6H32z" fill="#2965F1"/><path d="M21 20h22l-.6 6H27.2l.5 5.4h14.1l-1.4 13.8-8.4 2.5-8.4-2.5-.5-5.8h5.6l.3 2.8 3 .9 3-.9.4-4.8H22.2L21 20z" fill="#fff"/></svg>'
+            },
+            react: {
+                name: 'React.js',
+                family: 'Web Frameworks',
+                glow: 'rgba(97, 218, 251, 0.18)',
+                usedIn: ['Asset Management SPA (AMS)', 'Interactive SaaS Frontend Components', 'Modern Full-Stack UI'],
+                svg: '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="5" fill="#0d0d0d"/><ellipse cx="32" cy="32" rx="24" ry="9.5" stroke="#0d0d0d" stroke-width="2.5"/><ellipse cx="32" cy="32" rx="24" ry="9.5" transform="rotate(60 32 32)" stroke="#0d0d0d" stroke-width="2.5"/><ellipse cx="32" cy="32" rx="24" ry="9.5" transform="rotate(120 32 32)" stroke="#0d0d0d" stroke-width="2.5"/></svg>'
+            },
+            django: {
+                name: 'Django',
+                family: 'Web Frameworks',
+                glow: 'rgba(9, 46, 32, 0.14)',
+                usedIn: ['Rolla AI Agency Backend', 'Full-Stack Web Systems & Auth', 'Scalable Database Models'],
+                svg: '<svg viewBox="0 0 64 64" fill="none"><rect x="8" y="8" width="48" height="48" rx="12" fill="#092E20"/><text x="32" y="42" text-anchor="middle" fill="#FAF6EE" font-family="Inter Tight, sans-serif" font-weight="800" font-size="26" letter-spacing="-1">dj</text></svg>'
+            },
+            flask: {
+                name: 'Flask',
+                family: 'Web Frameworks',
+                glow: 'rgba(13, 13, 13, 0.08)',
+                usedIn: ['Employee Leave Management System (ELMS)', 'RESTful API Endpoints & MySQL Backends', 'Python Web Microservices'],
+                svg: '<svg viewBox="0 0 64 64" fill="none"><path d="M25 12h14m-4 0v12l13 21a4 4 0 01-3.4 6H19.4a4 4 0 01-3.4-6l13-21V12" stroke="#0d0d0d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 38h22" stroke="#0d0d0d" stroke-width="2.5" stroke-dasharray="3 3"/></svg>'
+            },
+            bootstrap: {
+                name: 'Bootstrap',
+                family: 'Web Frameworks',
+                glow: 'rgba(121, 82, 179, 0.14)',
+                usedIn: ['Rapid Responsive Prototypes', 'Admin & ERP Portal Views', 'Mobile-First Forms & Grids'],
+                svg: '<svg viewBox="0 0 64 64" fill="none"><rect x="8" y="10" width="48" height="44" rx="12" fill="#7952B3"/><path d="M24 20h10.2c4.4 0 7.2 2.2 7.2 5.7 0 2.6-1.7 4.6-4.1 5.2v.2c3.2.5 5 2.7 5 5.8 0 4-3.1 6.6-7.9 6.6H24V20zm5.2 9.4h4.4c2.1 0 3.4-1 3.4-2.7 0-1.7-1.2-2.6-3.4-2.6h-4.4v5.3zm0 10h4.9c2.4 0 3.7-1.1 3.7-3 0-1.9-1.4-2.9-3.8-2.9h-4.8v5.9z" fill="#fff"/></svg>'
+            },
+            restapi: {
+                name: 'REST APIs',
+                family: 'Backend & APIs',
+                glow: 'rgba(13, 13, 13, 0.08)',
+                usedIn: ['ELMS Authentication & Workflow APIs', 'Frontend-Backend JSON Contracts', 'Weather & Data Integrations'],
+                svg: '<svg viewBox="0 0 64 64" fill="none"><circle cx="16" cy="32" r="7" stroke="#0d0d0d" stroke-width="3"/><circle cx="48" cy="18" r="7" stroke="#0d0d0d" stroke-width="3"/><circle cx="48" cy="46" r="7" stroke="#0d0d0d" stroke-width="3"/><path d="M22.5 29l19-8.5M22.5 35l19 8.5" stroke="#0d0d0d" stroke-width="3" stroke-linecap="round"/></svg>'
+            },
+            git: {
+                name: 'Git & GitHub',
+                family: 'AI & Tools',
+                glow: 'rgba(13, 13, 13, 0.09)',
+                usedIn: ['21+ Open-Source Public Repositories', 'Vercel CI/CD Deployments', 'Version Control & Collaboration'],
+                svg: '<svg viewBox="0 0 64 64" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M32 8C18.7 8 8 18.8 8 32c0 10.6 6.9 19.6 16.4 22.8 1.2.2 1.6-.5 1.6-1.2v-4.2c-6.7 1.5-8.1-3.2-8.1-3.2-1.1-2.8-2.7-3.5-2.7-3.5-2.2-1.5.2-1.5.2-1.5 2.4.2 3.7 2.5 3.7 2.5 2.1 3.7 5.6 2.6 7 2 .2-1.5.8-2.6 1.5-3.2-5.3-.6-10.9-2.7-10.9-11.9 0-2.6.9-4.8 2.5-6.5-.2-.6-1.1-3.1.2-6.4 0 0 2-.6 6.6 2.5a23 23 0 0112 0c4.6-3.1 6.6-2.5 6.6-2.5 1.3 3.3.4 5.8.2 6.4 1.6 1.7 2.5 3.9 2.5 6.5 0 9.2-5.6 11.3-10.9 11.9.9.7 1.6 2.2 1.6 4.4v6.6c0 .7.4 1.4 1.6 1.2A24 24 0 0056 32C56 18.8 45.3 8 32 8z" fill="#0d0d0d"/></svg>'
+            },
+            aitools: {
+                name: 'AI Tools',
+                family: 'AI & Tools',
+                glow: 'rgba(13, 13, 13, 0.08)',
+                usedIn: ['Claude Code UI Agents Prompt Engineering', 'Hospital Conversational Chatbot', 'AI-Assisted SaaS Development Workflows'],
+                svg: '<svg viewBox="0 0 64 64" fill="none"><path d="M32 8l4.8 14.2L51 27l-14.2 4.8L32 46l-4.8-14.2L13 27l14.2-4.8L32 8z" stroke="#0d0d0d" stroke-width="2.8" stroke-linejoin="round"/><path d="M49 42l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6z" fill="#0d0d0d"/></svg>'
+            }
+        };
+
+        var tiles = Array.prototype.slice.call(skillsGrid.querySelectorAll('.sk-tile'));
+
+        function selectSkill(key) {
+            var data = SKILL_DATA[key];
+            if (!data) return;
+            tiles.forEach(function(btn) {
+                btn.classList.toggle('sel', btn.dataset.skill === key);
+            });
+            inspName.textContent = data.name;
+            inspFam.textContent = data.family;
+            inspLogo.style.setProperty('--sk-glow', data.glow);
+            inspLogo.innerHTML = data.svg;
+            inspList.innerHTML = data.usedIn.map(function(item) {
+                return '<li>' + item + '</li>';
+            }).join('');
+        }
+
+        tiles.forEach(function(btn) {
+            var key = btn.dataset.skill;
+            btn.addEventListener('mouseenter', function() { selectSkill(key); });
+            btn.addEventListener('focus', function() { selectSkill(key); });
+            btn.addEventListener('click', function() { selectSkill(key); });
+        });
+
+        if (skillsFilters) {
+            var chips = Array.prototype.slice.call(skillsFilters.querySelectorAll('.sk-chip'));
+            chips.forEach(function(chip) {
+                chip.addEventListener('click', function() {
+                    var fam = chip.dataset.family;
+                    chips.forEach(function(c) {
+                        c.setAttribute('aria-pressed', String(c === chip));
+                    });
+                    var firstMatch = null;
+                    tiles.forEach(function(btn) {
+                        var match = fam === 'All' || btn.dataset.family === fam;
+                        btn.classList.toggle('dim', !match);
+                        if (match && !firstMatch) firstMatch = btn.dataset.skill;
+                    });
+                    if (fam !== 'All' && firstMatch) {
+                        selectSkill(firstMatch);
+                    }
+                });
+            });
+        }
+
+        selectSkill('python');
+    }
+
+    // 12. Hero Name Stage Interactive Parallax
+    var heroStage = document.getElementById('heroNameStage');
+    if (heroStage && window.matchMedia('(pointer: fine)').matches) {
+        heroStage.addEventListener('mousemove', function(e) {
+            var r = heroStage.getBoundingClientRect();
+            var mx = (((e.clientX - r.left) / r.width) - 0.5) * 18;
+            var my = (((e.clientY - r.top) / r.height) - 0.5) * 18;
+            heroStage.style.setProperty('--mx', mx.toFixed(1) + 'px');
+            heroStage.style.setProperty('--my', my.toFixed(1) + 'px');
+        }, { passive: true });
+        heroStage.addEventListener('mouseleave', function() {
+            heroStage.style.setProperty('--mx', '0px');
+            heroStage.style.setProperty('--my', '0px');
+        }, { passive: true });
+    }
+
+    // 13. Multi-Perspective Project Showcase Engine (Spatial Grid, 3D Stage, Index Matrix)
+    var projectsSec = document.getElementById('projects');
+    var prjSwitch = document.getElementById('projectsViewSwitch');
+    var prjGridView = document.getElementById('projectsGridView');
+    var prjStageView = document.getElementById('projectsStageView');
+    var prjIndexView = document.getElementById('projectsIndexView');
+
+    if (projectsSec && prjGridView && prjStageView && prjIndexView) {
+        var prjCards = Array.prototype.slice.call(prjGridView.querySelectorAll('.project-card'));
+        var prjEntries = prjCards.map(function(card, idx) {
+            var numStr = (idx + 1 < 10 ? '0' : '') + (idx + 1);
+            var info = card.querySelector('.project-info');
+            var h4 = card.querySelector('h4');
+            var p = card.querySelector('p');
+            var tags = Array.prototype.slice.call(card.querySelectorAll('.project-tags span')).map(function(s) {
+                return s.textContent.trim();
+            });
+            var links = Array.prototype.slice.call(card.querySelectorAll('.project-links a')).map(function(a) {
+                return { href: a.getAttribute('href'), text: a.textContent.trim(), primary: a.classList.contains('project-link-primary') };
+            });
+            var isLive = links.some(function(l) {
+                return /demo|portfolio|vercel|streamlit/i.test(l.text);
+            });
+            var titleText = h4 ? h4.textContent.trim() : 'Project ' + numStr;
+
+            // Inject architectural header bar into Spatial Grid card
+            if (info && !info.querySelector('.prj-card-head')) {
+                var head = document.createElement('div');
+                head.className = 'prj-card-head';
+                head.innerHTML = '<span class="prj-num">PRJ / ' + numStr + '</span>' +
+                    '<span class="prj-status' + (isLive ? ' is-live' : '') + '"><span class="prj-status-dot"></span>' + (isLive ? 'Live' : 'Code') + '</span>';
+                info.insertBefore(head, info.firstChild);
+            }
+
+            return {
+                index: idx,
+                num: numStr,
+                id: card.getAttribute('data-project') || '',
+                title: titleText,
+                desc: p ? p.textContent.trim() : '',
+                tags: tags,
+                links: links,
+                isLive: isLive
+            };
+        });
+
+        // Build 3D Perspective Stage
+        var activeStageIdx = 0;
+        var stageViewport = document.createElement('div');
+        stageViewport.className = 'prj-stage-viewport';
+        var stageCards = prjEntries.map(function(entry) {
+            var el = document.createElement('article');
+            el.className = 'prj-stage-card';
+            el.innerHTML =
+                '<div class="prj-card-head"><span class="prj-num">PRJ / ' + entry.num + '</span><span class="prj-status' + (entry.isLive ? ' is-live' : '') + '"><span class="prj-status-dot"></span>' + (entry.isLive ? 'Live' : 'Code') + '</span></div>' +
+                '<h4>' + entry.title + '</h4>' +
+                '<p>' + entry.desc + '</p>' +
+                '<div class="project-tags">' + entry.tags.map(function(t) { return '<span>' + t + '</span>'; }).join('') + '</div>' +
+                '<div class="project-links">' + entry.links.map(function(l) {
+                    return '<a href="' + l.href + '" target="_blank" class="project-link' + (l.primary ? ' project-link-primary' : '') + '">' + l.text + '</a>';
+                }).join('') + '</div>';
+            el.addEventListener('click', function(e) {
+                if (e.target.closest('a')) return;
+                if (activeStageIdx !== entry.index) {
+                    setStageIndex(entry.index);
+                }
+            });
+            stageViewport.appendChild(el);
+            return el;
+        });
+
+        var stageControls = document.createElement('div');
+        stageControls.className = 'prj-stage-controls';
+        stageControls.innerHTML =
+            '<div class="prj-stage-nav">' +
+                '<button type="button" class="prj-stage-btn" id="prjStagePrev">\u2190 Prev</button>' +
+                '<span class="prj-stage-counter" id="prjStageCounter">01 / ' + prjEntries.length + '</span>' +
+                '<button type="button" class="prj-stage-btn" id="prjStageNext">Next \u2192</button>' +
+            '</div>' +
+            '<div class="prj-stage-dots" id="prjStageDots"></div>';
+        prjStageView.appendChild(stageViewport);
+        prjStageView.appendChild(stageControls);
+
+        var stageCounterEl = document.getElementById('prjStageCounter');
+        var stageDotsWrap = document.getElementById('prjStageDots');
+        var stageDots = prjEntries.map(function(entry) {
+            var d = document.createElement('button');
+            d.type = 'button';
+            d.className = 'prj-stage-dot';
+            d.textContent = entry.num;
+            d.addEventListener('click', function() { setStageIndex(entry.index); });
+            stageDotsWrap.appendChild(d);
+            return d;
+        });
+
+        function setStageIndex(next) {
+            var total = prjEntries.length;
+            activeStageIdx = ((next % total) + total) % total;
+            stageCards.forEach(function(card, idx) {
+                card.classList.remove('is-active', 'is-prev', 'is-next', 'is-far-prev', 'is-far-next', 'is-hidden-card');
+                var diff = idx - activeStageIdx;
+                if (diff > total / 2) diff -= total;
+                if (diff < -total / 2) diff += total;
+                if (diff === 0) card.classList.add('is-active');
+                else if (diff === -1) card.classList.add('is-prev');
+                else if (diff === 1) card.classList.add('is-next');
+                else if (diff === -2) card.classList.add('is-far-prev');
+                else if (diff === 2) card.classList.add('is-far-next');
+                else card.classList.add('is-hidden-card');
+            });
+            stageDots.forEach(function(d, idx) {
+                d.classList.toggle('is-active', idx === activeStageIdx);
+            });
+            if (stageCounterEl) {
+                stageCounterEl.textContent = prjEntries[activeStageIdx].num + ' / ' + (total < 10 ? '0' : '') + total;
+            }
+        }
+
+        document.getElementById('prjStagePrev').addEventListener('click', function() { setStageIndex(activeStageIdx - 1); });
+        document.getElementById('prjStageNext').addEventListener('click', function() { setStageIndex(activeStageIdx + 1); });
+        setStageIndex(0);
+
+        // Build Editorial Index Matrix
+        prjEntries.forEach(function(entry) {
+            var row = document.createElement('div');
+            row.className = 'prj-idx-row';
+            row.innerHTML =
+                '<span class="prj-idx-no">' + entry.num + '</span>' +
+                '<div class="prj-idx-title">' + entry.title + '</div>' +
+                '<div class="prj-idx-desc">' + entry.desc + '</div>' +
+                '<div class="prj-idx-actions">' + entry.links.map(function(l) {
+                    return '<a href="' + l.href + '" target="_blank" class="project-link">' + l.text + '</a>';
+                }).join('') + '</div>';
+            prjIndexView.appendChild(row);
+        });
+
+        // View Switcher Controller
+        if (prjSwitch) {
+            var pvBtns = Array.prototype.slice.call(prjSwitch.querySelectorAll('.pv-btn'));
+            pvBtns.forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var view = btn.dataset.view;
+                    projectsSec.setAttribute('data-view', view);
+                    pvBtns.forEach(function(b) {
+                        b.setAttribute('aria-pressed', String(b === btn));
+                    });
+                    prjGridView.classList.toggle('is-hidden', view !== 'spatial');
+                    prjStageView.classList.toggle('is-hidden', view !== 'stage');
+                    prjIndexView.classList.toggle('is-hidden', view !== 'index');
+                });
+            });
+        }
+    }
 
 })();
